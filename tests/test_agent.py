@@ -216,6 +216,9 @@ def test_compare_periods_explains_united():
     assert r["from_split"]["matches_with_our_red_card"] == 2
     assert r["before"]["opponents_average_position"] == 10.3
     assert r["from_split"]["opponents_average_position"] == 8.7
+    # Higher in the table, but they usually create about the same: opponents don't explain it
+    assert r["before"]["opponents_usual_xg_created"] == 1.38
+    assert r["from_split"]["opponents_usual_xg_created"] == 1.43
     assert r["metrics"]["xg_against"] == {"before": 1.4, "from_split": 2.57}
     fair = r["without_red_card_matches"]
     assert (fair["matches_before"], fair["matches_from_split"]) == (5, 5)

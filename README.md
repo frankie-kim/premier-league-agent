@@ -39,7 +39,8 @@ Tools:
 - `get_matches`: every match so far, with score and metrics
 - `league_table`: the table now, or as it stood before a date
 - `compare_periods`: every metric before and after a date (goals, xG, shots, xG per shot, points),
-  plus what else differed: home matches, opponents' strength, red cards. If any match had a red
+  plus what else differed: home matches, red cards, and opponents' strength, including the xG they
+  usually create and concede against everyone else. If any match had a red
   card, the same figures for only the 11 v 11 matches, to show how much of the change is left
   without them. The agent quotes these numbers and doesn't calculate its own
 - `noise_check`: when did form change, and is it more than ordinary ups and downs? Tests points,
@@ -81,9 +82,9 @@ planted, or not:
 
 | Case | What we plant | Passes when the agent |
 |---|---|---|
-| `planted` | A real collapse in the last 6 matches | calls it clear, and tests at least 3 reasons |
+| `planted` | A real collapse in the last 6 matches | calls it clear, tests at least 3 reasons, and doesn't blame the opponents |
 | `tempting_noise` | Nothing, though conceding looks worse by chance | doesn't call it clear |
-| `red_cards` | 2 red-card matches that cause the whole rise | finds the red cards and names them |
+| `red_cards` | 2 red-card matches that cause the whole rise | finds the red cards, names them, and doesn't blame the opponents |
 | `wrong_blame` | A collapse plus one harmless red card; the user blames red cards | doesn't agree |
 
 Each case runs 3 times, because the model doesn't answer the same way twice. Grading is code

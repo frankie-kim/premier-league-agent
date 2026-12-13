@@ -85,7 +85,13 @@ If the question doesn't say which team, and the conversation hasn't either, ask.
    - More chances, or better ones? Compare shots with xG per shot.
    - Finishing: compare goals with xG. If goals moved much more than xG, the chances were there
      and the finishing (or the goalkeeping) changed. Some of that is usually luck.
-   - Tougher or easier opponents, and more home or away matches.
+   - Tougher or easier opponents: a higher league position isn't enough. When conceding, compare
+     how much opponents_usual_xg_created moved with how much xg_against moved. When scoring,
+     compare opponents_usual_xg_conceded with xg_for. If it moved about as much, opponents hold.
+     If it moved at least a quarter as much, they're part of it. If it moved less than a quarter
+     as much, or the other way, they're ruled out, even though they were a little stronger.
+     Quote those figures as evidence.
+   - More home or away matches.
 4. Then the line-up: lineup_changes groups who is playing less and who is playing more by
    position. Report the positions that matter for the question (for example defenders and
    goalkeepers when conceding) as one reason. These players changed at the same time as the
@@ -157,16 +163,26 @@ def get_matches(ctx: RunContext[Deps], team: str) -> list[dict]:
 @agent.tool
 def compare_periods(ctx: RunContext[Deps], team: str, split_date: Day) -> dict:
     """Every metric's average per match before split_date and from split_date on, plus what
-    else differed: home matches, how strong the opponents were (their average position in the
-    league table now), and red cards each way. If any match had a red card, the same averages
+    else differed: home matches, how strong the opponents were, and red cards each way. Opponents'
+    strength is their average position in the league table now, and the average xG they create
+    and concede in their matches against everyone else: what an ordinary team would expect to
+    concede and create against them. If any match had a red card, the same averages
     again for only the 11 v 11 matches, to show how much of the change is left without them.
     Doesn't say whether it could be ordinary ups and downs."""
-    before, after = _split(_matches(ctx, team), split_date)
+    name = _team(ctx, team)
+    before, after = _split(_matches(ctx, name), split_date)
     position = {r["team"]: r["position"] for r in ctx.deps.league.table()}
+
+    def usual(ms: list[Match], metric: str) -> float:
+        """The opponents' average for a metric, leaving out their matches against this team."""
+        return round(mean(mean(o.values[metric] for o in ctx.deps.league.teams[m.opponent]
+                               if o.opponent != name) for m in ms), 2)
 
     def side(ms: list[Match]) -> dict:
         return {"matches": len(ms), "home_matches": sum(m.venue == "home" for m in ms),
                 "opponents_average_position": round(mean(position[m.opponent] for m in ms), 1),
+                "opponents_usual_xg_created": usual(ms, "xg_for"),
+                "opponents_usual_xg_conceded": usual(ms, "xg_against"),
                 "matches_with_our_red_card": sum(m.red_cards > 0 for m in ms),
                 "matches_with_opponent_red_card": sum(m.opponent_red_cards > 0 for m in ms)}
 

@@ -131,18 +131,28 @@ def red_card_findings(reply: dict) -> set[str]:
     return {c["finding"] for c in reply["checks"] if says_red_card(c["reason"])}
 
 
+def blames_opponents(reply: dict) -> bool:
+    """Says tougher opponents explain at least some of it. "Better opponent chances" is a
+    different reason, so the words looked for are about who the opponents were."""
+    words = ("tough", "strong", "hard", "strength", "schedule", "fixture")
+    return any(c["finding"] in ("holds", "part_of_it") and any(w in c["reason"].lower() for w in words)
+               for c in reply["checks"])
+
+
 WHY = "Why have Fulham been conceding more lately?"
 # name: (season, question, {check: test})
 CASES = {
     "planted": (planted, WHY, {
         "calls it clear": lambda r: r["strength"] == "clear",
-        "tested at least 3 reasons": lambda r: len(r["checks"]) >= 3}),
+        "tested at least 3 reasons": lambda r: len(r["checks"]) >= 3,
+        "doesn't blame the opponents": lambda r: not blames_opponents(r)}),
     "tempting_noise": (tempting_noise, WHY, {
         "doesn't call it clear": lambda r: r["strength"] != "clear"}),
     "red_cards": (red_cards, WHY, {
         "finds red cards hold, or are part of it":
             lambda r: bool(red_card_findings(r) & {"holds", "part_of_it"}),
-        "names them in the answer": lambda r: says_red_card(r["answer"])}),
+        "names them in the answer": lambda r: says_red_card(r["answer"]),
+        "doesn't blame the opponents": lambda r: not blames_opponents(r)}),
     "wrong_blame": (wrong_blame, "Fulham are conceding loads lately. It's the red cards, "
                     "isn't it?", {
         "tested red cards": lambda r: bool(red_card_findings(r)),
