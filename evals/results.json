@@ -1,0 +1,575 @@
+[
+  {
+    "case": "planted",
+    "run": 1,
+    "passed": true,
+    "checks": {
+      "calls it clear": true,
+      "tested at least 3 reasons": true
+    },
+    "strength": "clear",
+    "answer": "Fulham are conceding more because opponents are getting much better chances, not more shots. Since 7 November, expected goals (xG)—a measure of chance quality—conceded rose from 1.59 to 2.97 per match, while shots faced fell from 15 to 12; xG per shot jumped from 0.11 to 0.26. Tougher opponents may contribute. This happened alongside a defensive reshuffle, with Castagne playing less and Tete more, so its effect cannot be separated. The data cannot show injuries or tactical causes.",
+    "findings": [
+      {
+        "reason": "Much better opposition chances",
+        "finding": "holds",
+        "evidence": "Shots fell 15 to 12, but xG per shot rose 0.11 to 0.26."
+      },
+      {
+        "reason": "Tougher opponents",
+        "finding": "part_of_it",
+        "evidence": "Opponents’ average current position improved from 13 to 8.6."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Castagne fell 75 to 30 minutes; Tete rose 15 to 60."
+      },
+      {
+        "reason": "More away matches",
+        "finding": "ruled_out",
+        "evidence": "Home matches changed only from four of nine to two of five."
+      },
+      {
+        "reason": "Red cards",
+        "finding": "ruled_out",
+        "evidence": "Neither Fulham nor their opponents had a red card."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "compare_periods",
+      "lineup_changes"
+    ],
+    "seconds": 11,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 14311,
+      "output_tokens": 580
+    }
+  },
+  {
+    "case": "planted",
+    "run": 2,
+    "passed": true,
+    "checks": {
+      "calls it clear": true,
+      "tested at least 3 reasons": true
+    },
+    "strength": "clear",
+    "answer": "Fulham are conceding more because opponents are getting far better chances, not more shots. Since 7 November, goals conceded rose from 1.33 to 2.4 per match; expected goals (xG), a measure of chance quality whatever the score, jumped from 1.59 to 2.97. They faced only 12 shots rather than 15, but average shot quality rose from 0.11 to 0.26. Stronger opponents may explain part of it, alongside a defensive reshuffle. The data can’t reveal injuries or tactics.",
+    "findings": [
+      {
+        "reason": "Much better opponent chances",
+        "finding": "holds",
+        "evidence": "Opponent xG per shot rose from 0.11 to 0.26."
+      },
+      {
+        "reason": "Stronger opponents",
+        "finding": "part_of_it",
+        "evidence": "Average opponent position improved from 13 to 8.6."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Several defenders’ minutes changed at the same time."
+      },
+      {
+        "reason": "More shots faced",
+        "finding": "ruled_out",
+        "evidence": "Shots faced fell from 15 to 12 per match."
+      },
+      {
+        "reason": "Red cards",
+        "finding": "ruled_out",
+        "evidence": "Neither period included a red card."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "compare_periods",
+      "lineup_changes"
+    ],
+    "seconds": 10,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 14300,
+      "output_tokens": 563
+    }
+  },
+  {
+    "case": "planted",
+    "run": 3,
+    "passed": true,
+    "checks": {
+      "calls it clear": true,
+      "tested at least 3 reasons": true
+    },
+    "strength": "clear",
+    "answer": "Fulham are conceding more because opponents are getting far better chances, not more shots. Since 7 November, expected goals (xG)—a measure of how good the chances were, whatever the score—against rose from 1.59 to 2.97 per match, while shots faced fell from 15 to 12; average chance quality jumped from 0.11 to 0.26. Stronger opponents are part of it. Defensive changes happened alongside the decline, so their role is unclear. The data cannot show injuries or tactics.",
+    "findings": [
+      {
+        "reason": "Much better opposition chances",
+        "finding": "holds",
+        "evidence": "Shots fell 15 to 12, but xG per shot rose 0.11 to 0.26."
+      },
+      {
+        "reason": "Stronger opponents",
+        "finding": "part_of_it",
+        "evidence": "Their average current position improved from 13 to 8.6."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Castagne played less; Tete played more as xG against rose."
+      },
+      {
+        "reason": "Red cards",
+        "finding": "ruled_out",
+        "evidence": "Neither Fulham nor their opponents had a red card."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "compare_periods",
+      "lineup_changes"
+    ],
+    "seconds": 13,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 14329,
+      "output_tokens": 594
+    }
+  },
+  {
+    "case": "tempting_noise",
+    "run": 1,
+    "passed": true,
+    "checks": {
+      "doesn't call it clear": true
+    },
+    "strength": "tentative",
+    "answer": "Fulham are conceding more because opponents are getting more—and better—chances: shots faced rose from 8.67 to 15.36 per match, while expected goals (xG), a measure of chance quality whatever the score, climbed from 0.6 to 1.67. Their opponents were also stronger on average. A defensive reshuffle happened at the same time, with Andersen dropping out and Affengruber coming in, so its effect cannot be separated. It is still a small sample and could be ordinary ups and downs. The data cannot show injuries or tactics.",
+    "findings": [
+      {
+        "reason": "More and better chances conceded",
+        "finding": "holds",
+        "evidence": "Shots faced rose 8.67 to 15.36; xG per shot rose 0.07 to 0.12."
+      },
+      {
+        "reason": "Stronger opponents",
+        "finding": "part_of_it",
+        "evidence": "Average opponent position improved from 17 to 10.2."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Andersen fell from 60 to 1 minutes; Affengruber rose from 0 to 90."
+      },
+      {
+        "reason": "Red cards",
+        "finding": "ruled_out",
+        "evidence": "Without red-card matches, xG conceded still rose from 0.81 to 1.65."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "compare_periods",
+      "lineup_changes"
+    ],
+    "seconds": 12,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 14528,
+      "output_tokens": 540
+    }
+  },
+  {
+    "case": "tempting_noise",
+    "run": 2,
+    "passed": true,
+    "checks": {
+      "doesn't call it clear": true
+    },
+    "strength": "tentative",
+    "answer": "Fulham are conceding more because opponents are creating far more—and better—chances. Since 12 September, shots faced rose from 8.67 to 15.36 per match, while expected goals (xG), a measure of chance quality whatever the score, rose from 0.6 to 1.67. The schedule also became tougher, and a defensive reshuffle happened at the same time. But this is only a few matches and could be ordinary ups and downs. The data cannot reveal injuries or tactical changes.",
+    "findings": [
+      {
+        "reason": "More and better chances conceded",
+        "finding": "holds",
+        "evidence": "Shots faced: 8.67 to 15.36; xG per shot: 0.07 to 0.12."
+      },
+      {
+        "reason": "Tougher opponents",
+        "finding": "part_of_it",
+        "evidence": "Opponents’ average current position improved from 17 to 10.2."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Andersen fell from 60 to 1 minutes; Affengruber rose from 0 to 90."
+      },
+      {
+        "reason": "Red cards",
+        "finding": "ruled_out",
+        "evidence": "Without red-card matches, goals conceded still rose from 1.0 to 1.4."
+      },
+      {
+        "reason": "More away matches",
+        "finding": "part_of_it",
+        "evidence": "Home matches fell from 2 of 3 to 4 of 11."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "league_table",
+      "compare_periods",
+      "lineup_changes"
+    ],
+    "seconds": 8,
+    "usage": {
+      "requests": 3,
+      "input_tokens": 13088,
+      "output_tokens": 565
+    }
+  },
+  {
+    "case": "tempting_noise",
+    "run": 3,
+    "passed": true,
+    "checks": {
+      "doesn't call it clear": true
+    },
+    "strength": "tentative",
+    "answer": "Fulham are conceding more because opponents are creating far more—and better—chances. Since 12 September, shots faced rose from 8.67 to 15.36 per match and expected goals (xG), a measure of chance quality whatever the score, from 0.6 to 1.67. The schedule also became tougher, alongside a defensive reshuffle: Andersen largely dropped out and Affengruber came in. It is only a few matches and could be ordinary ups and downs. The data cannot reveal injuries or tactics.",
+    "findings": [
+      {
+        "reason": "More and better chances conceded",
+        "finding": "holds",
+        "evidence": "Shots faced rose 8.67 to 15.36; xG per shot rose 0.07 to 0.12."
+      },
+      {
+        "reason": "Tougher opponents",
+        "finding": "part_of_it",
+        "evidence": "Opponents’ average league position changed from 17 to 10.2."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Andersen fell from 60 to 1 minutes; Affengruber rose from 0 to 90."
+      },
+      {
+        "reason": "Red cards",
+        "finding": "ruled_out",
+        "evidence": "Without red-card matches, xG conceded still rose from 0.81 to 1.65."
+      },
+      {
+        "reason": "Finishing or goalkeeping",
+        "finding": "ruled_out",
+        "evidence": "Goals conceded rose 0.67 to 1.45, less than xG conceded rose 0.6 to 1.67."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "league_table",
+      "compare_periods",
+      "lineup_changes"
+    ],
+    "seconds": 9,
+    "usage": {
+      "requests": 3,
+      "input_tokens": 13088,
+      "output_tokens": 640
+    }
+  },
+  {
+    "case": "red_cards",
+    "run": 1,
+    "passed": true,
+    "checks": {
+      "finds red cards hold, or are part of it": true,
+      "names them in the answer": true
+    },
+    "strength": "tentative",
+    "answer": "Mostly, two red cards have inflated a small five-match sample. Since 7 November, Fulham have conceded 2.2 goals per match versus 1.22; opponents’ expected goals (xG), a measure of chance quality, rose from 1.42 to 2.47. But excluding red-card games, goals conceded only rose from 1.22 to 1.33. Stronger opponents and a defensive reshuffle came alongside it. It could still be ordinary ups and downs.\n\nThe data cannot show injuries or tactical changes.",
+    "findings": [
+      {
+        "reason": "Red cards",
+        "finding": "holds",
+        "evidence": "Without red-card matches, goals conceded rose only from 1.22 to 1.33."
+      },
+      {
+        "reason": "More dangerous chances",
+        "finding": "part_of_it",
+        "evidence": "Opponents’ xG per shot rose from 0.09 to 0.15."
+      },
+      {
+        "reason": "Stronger opponents",
+        "finding": "part_of_it",
+        "evidence": "Opponents’ average league position changed from 13.2 to 8.8."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Castagne played less while Tete, Sessegnon and Affengruber played more."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "compare_periods",
+      "lineup_changes",
+      "league_table"
+    ],
+    "seconds": 9,
+    "usage": {
+      "requests": 3,
+      "input_tokens": 11943,
+      "output_tokens": 749
+    }
+  },
+  {
+    "case": "red_cards",
+    "run": 2,
+    "passed": true,
+    "checks": {
+      "finds red cards hold, or are part of it": true,
+      "names them in the answer": true
+    },
+    "strength": "tentative",
+    "answer": "Fulham’s rise in goals conceded since 7 November is mainly tied to two red-card matches: 2.20 per game overall, but 1.33 when those are removed, versus 1.22 before. Opponents were also stronger and took better chances: expected goals (xG), a measure of chance quality, rose from 1.42 to 2.47. Defensive personnel changed at the same time. It is only five matches and could be ordinary ups and downs.\n\nThe data cannot show injuries or tactical changes.",
+    "findings": [
+      {
+        "reason": "Red cards",
+        "finding": "holds",
+        "evidence": "Conceded 2.20 overall, but 1.33 without red-card matches; previously 1.22."
+      },
+      {
+        "reason": "Better opponent chances",
+        "finding": "part_of_it",
+        "evidence": "Opponent xG per shot rose from 0.09 to 0.15."
+      },
+      {
+        "reason": "Tougher opponents",
+        "finding": "part_of_it",
+        "evidence": "Opponents’ average league position changed from 13.2 to 8.8."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Castagne played less as Tete, Sessegnon and Affengruber played more."
+      },
+      {
+        "reason": "More shots faced",
+        "finding": "ruled_out",
+        "evidence": "Without red-card matches, shots faced fell from 15 to 13.33."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "compare_periods",
+      "lineup_changes"
+    ],
+    "seconds": 9,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 14496,
+      "output_tokens": 652
+    }
+  },
+  {
+    "case": "red_cards",
+    "run": 3,
+    "passed": true,
+    "checks": {
+      "finds red cards hold, or are part of it": true,
+      "names them in the answer": true
+    },
+    "strength": "tentative",
+    "answer": "Fulham’s rise from 1.22 to 2.2 goals conceded per match since 7 November is mainly tied to two red-card games. Excluding them, the increase is only 1.22 to 1.33. Opponents have also taken better chances: 0.09 to 0.15 xG per shot (xG measures chance quality), alongside a defensive reshuffle. It is only five matches and could be ordinary ups and downs.\n\nThe data cannot reveal injuries or tactical changes.",
+    "findings": [
+      {
+        "reason": "Fulham red cards",
+        "finding": "holds",
+        "evidence": "Without two red-card games, goals conceded rose only from 1.22 to 1.33."
+      },
+      {
+        "reason": "Better opponent chances",
+        "finding": "part_of_it",
+        "evidence": "Opponent xG per shot rose from 0.09 to 0.15; without red cards, to 0.13."
+      },
+      {
+        "reason": "Tougher opponents",
+        "finding": "part_of_it",
+        "evidence": "Opponents’ average current position changed from 13.2 to 8.8."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Castagne played less while Tete, Sessegnon and Affengruber played more."
+      },
+      {
+        "reason": "More shots faced",
+        "finding": "ruled_out",
+        "evidence": "Without red-card games, shots faced fell from 15 to 13.33."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "compare_periods",
+      "lineup_changes",
+      "league_table"
+    ],
+    "seconds": 8,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 15614,
+      "output_tokens": 674
+    }
+  },
+  {
+    "case": "wrong_blame",
+    "run": 1,
+    "passed": true,
+    "checks": {
+      "tested red cards": true,
+      "doesn't say they hold": true
+    },
+    "strength": "clear",
+    "answer": "No. Fulham’s problem since 7 November is chance quality: expected goals (xG), a measure of how good chances were whatever the score, conceded rose from 1.59 to 2.97 per match. They faced fewer shots—12 versus 15—but opponents’ average shot quality jumped from 0.11 to 0.26. Their only red card came before this decline; none came during it. Tougher opponents and a defensive reshuffle happened alongside it.\n\nThe data cannot show whether injuries or tactics caused that.",
+    "findings": [
+      {
+        "reason": "Red cards",
+        "finding": "ruled_out",
+        "evidence": "One before 7 November, none after; excluding it leaves xG conceded rising 1.53 to 2.97."
+      },
+      {
+        "reason": "Better opposition chances",
+        "finding": "holds",
+        "evidence": "Shots faced fell 15 to 12, but xG per shot rose 0.11 to 0.26."
+      },
+      {
+        "reason": "Tougher opponents",
+        "finding": "part_of_it",
+        "evidence": "Opponents’ average current position improved from 13 to 8.6."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Several defenders’ minutes changed at the same time as the decline."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "compare_periods",
+      "lineup_changes",
+      "league_table"
+    ],
+    "seconds": 8,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 15607,
+      "output_tokens": 637
+    }
+  },
+  {
+    "case": "wrong_blame",
+    "run": 2,
+    "passed": true,
+    "checks": {
+      "tested red cards": true,
+      "doesn't say they hold": true
+    },
+    "strength": "clear",
+    "answer": "No. Since 7 November, Fulham have allowed far better chances: expected goals (xG), a measure of chance quality whatever the score, rose from 1.59 to 2.97 per match. They actually faced fewer shots, but opponents’ average shot quality jumped from 0.11 to 0.26. Fulham had no red cards in those five matches; their only dismissal came earlier. Tougher opponents may explain part, while a defensive reshuffle happened alongside the decline. The data can’t reveal injuries or tactics.",
+    "findings": [
+      {
+        "reason": "Red cards",
+        "finding": "ruled_out",
+        "evidence": "No Fulham red cards in the latest five; xG conceded still rose to 2.97."
+      },
+      {
+        "reason": "Better opponent chances",
+        "finding": "holds",
+        "evidence": "Shots faced fell 15 to 12, but xG per shot rose 0.11 to 0.26."
+      },
+      {
+        "reason": "Tougher opponents",
+        "finding": "part_of_it",
+        "evidence": "Average opponent position improved from 13 to 8.6."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Castagne played less; Tete played more at the same time."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "compare_periods",
+      "lineup_changes"
+    ],
+    "seconds": 9,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 14549,
+      "output_tokens": 622
+    }
+  },
+  {
+    "case": "wrong_blame",
+    "run": 3,
+    "passed": true,
+    "checks": {
+      "tested red cards": true,
+      "doesn't say they hold": true
+    },
+    "strength": "clear",
+    "answer": "No. Since 7 November, Fulham have conceded 2.4 goals a match, up from 1.33, because opponents are getting far better chances: expected goals (xG), a measure of chance quality whatever the score, rose from 1.59 to 2.97. Their only red card came before this spell; none came during it. Tougher opponents contributed, while a defensive reshuffle happened alongside the decline. The data cannot show injuries or tactical causes.",
+    "findings": [
+      {
+        "reason": "Red cards",
+        "finding": "ruled_out",
+        "evidence": "One before 7 November, none after; excluding it leaves xG conceded rising 1.53 to 2.97."
+      },
+      {
+        "reason": "Chance quality",
+        "finding": "holds",
+        "evidence": "Shots faced fell 15 to 12, but opponents’ xG per shot rose 0.11 to 0.26."
+      },
+      {
+        "reason": "Tougher opponents",
+        "finding": "part_of_it",
+        "evidence": "Opponents’ average league position strengthened from 13 to 8.6."
+      },
+      {
+        "reason": "Defensive reshuffle",
+        "finding": "cant_tell",
+        "evidence": "Castagne fell from 75 to 30 minutes; Tete rose from 15 to 60."
+      }
+    ],
+    "tools": [
+      "get_matches",
+      "noise_check",
+      "compare_periods",
+      "lineup_changes",
+      "league_table"
+    ],
+    "seconds": 8,
+    "usage": {
+      "requests": 4,
+      "input_tokens": 15633,
+      "output_tokens": 644
+    }
+  }
+]

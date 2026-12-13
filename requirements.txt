@@ -1,0 +1,6 @@
+pydantic-ai-slim[openai]==2.80.0
+python-dotenv
+streamlit
+altair
+pandas
+pytest
