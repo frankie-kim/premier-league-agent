@@ -94,17 +94,12 @@ Each case runs 3 times, because the model doesn't answer the same way twice. Gra
 
 ## Decisions and limits
 
-- **The model decides what to check; code does the checking.** The model picks the tools and
-  explains the results. The tools calculate the numbers, and the model is told to quote them
-  exactly. Nothing checks that yet.
-- **Luck is a background check, not the headline.** It started as a badge on every answer. On
-  shuffled seasons, testing each metric separately found a "real" change in about half of them. The
-  metrics are now tested together, and the result only decides how firmly the agent speaks.
-- **One agent, no framework for multi-step flows.** It's one task with about five tool calls.
-  Splitting it up would add handoffs and more to test.
-- **The findings are the model's judgement.** Code gives it the numbers, but nothing yet checks that
-  "part of it" is the right label, and borderline ones can vary between runs.
-- **It shows what changed at the same time, not what caused it.**
+- **The model decides what to check; code does the maths.** The model is told to quote the tools'
+  numbers exactly, but nothing checks that yet.
+- **One agent.** It's one task with about five tool calls. Splitting it up would add handoffs and
+  more to test.
+- **The findings are the model's judgement.** Borderline ones can vary between runs. They show what
+  changed at the same time, not what caused it.
 - **14 matches is a small sample**, so many real changes will be called tentative.
 
 Next: check every number in the answer against the tool results in code.
