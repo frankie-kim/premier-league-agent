@@ -1,6 +1,7 @@
 """Match data: every Premier League match so far, per team, and the league table."""
 import csv
 import json
+import re
 import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass
@@ -51,6 +52,23 @@ def plain(name: str) -> str:
     """A name without accents or case, so "Sesko" finds "Šeško"."""
     name = unicodedata.normalize("NFKD", name)
     return "".join(c for c in name if not unicodedata.combining(c)).casefold().strip()
+
+
+def find_player(squad: list[str], name: str) -> str | None:
+    """The squad's name for a player, from a full name too: the data has "Zirkzee" and
+    "B.Fernandes", people type "Joshua Zirkzee" and "Bruno Fernandes". None if nobody fits, or
+    more than one does."""
+    for p in squad:
+        if plain(p) == plain(name):
+            return p
+
+    def words(text: str) -> list[str]:
+        return [w for w in re.split(r"[\s.\-'’]+", plain(text)) if w]
+
+    typed = words(name)
+    fits = [p for p in squad if all(
+        w in typed or (len(w) == 1 and any(t.startswith(w) for t in typed)) for w in words(p))]
+    return fits[0] if len(fits) == 1 else None
 
 
 def load_minutes() -> list[dict]:

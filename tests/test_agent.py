@@ -7,7 +7,7 @@ from pydantic_ai.messages import ModelResponse, ToolCallPart
 from pydantic_ai.models.function import FunctionModel
 
 from league_agent import agent, chance
-from league_agent.data import League
+from league_agent.data import League, find_player
 from league_agent.models import ModelError
 
 LEAGUE = League()
@@ -139,6 +139,17 @@ def test_lineup_changes_and_with_without_player():
     assert player["ok"], player["result"]  # found despite case and accents
     assert player["result"]["player"] == "Šeško"
     assert player["result"]["played"]["matches"] + player["result"]["missed"]["matches"] == 14
+
+
+def test_full_player_names_are_understood():
+    squad = sorted({p for m in LEAGUE.teams[UTD] for p in m.minutes})
+    assert [find_player(squad, n) for n in ["Joshua Zirkzee", "Bruno Fernandes", "Amad Diallo",
+                                            "Benjamin Sesko", "Shaw", "Pele"]] \
+        == ["Zirkzee", "B.Fernandes", "Amad", "Šeško", "Shaw", None]
+    assert find_player(["James", "Justin"], "James Justin") is None  # two fit: the model picks
+    [step] = run(("with_without_player", {"team": UTD, "player": "Joshua Zirkzee",
+                                          "metric": "points"}))
+    assert step["ok"] and step["result"]["player"] == "Zirkzee"
 
 
 def test_common_team_names_are_understood():

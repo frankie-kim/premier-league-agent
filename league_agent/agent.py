@@ -15,7 +15,7 @@ from pydantic_ai.messages import (FunctionToolCallEvent, FunctionToolResultEvent
 
 from . import chance
 from .models import ModelError
-from .data import MATCHES_PER_SEASON, METRICS, RELEGATED, League, Match, plain
+from .data import MATCHES_PER_SEASON, METRICS, RELEGATED, League, Match, find_player
 
 os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 
@@ -306,7 +306,7 @@ def with_without_player(ctx: RunContext[Deps], team: str, player: str, metric: M
     most of them came after it, their absence can't be told apart from the change itself."""
     matches = _matches(ctx, team)
     squad = sorted({p for m in matches for p in m.minutes})
-    name = next((p for p in squad if plain(p) == plain(player)), None)
+    name = find_player(squad, player)
     if not name:
         raise ModelRetry(f"No player called {player!r} at {team}. Squad: {squad}")
     played = [m.values[metric] for m in matches if name in m.minutes]
