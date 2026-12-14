@@ -120,6 +120,5 @@ The snapshot in `data/` has every match up to 6 December 2026. To refresh it:
 Some tests check exact figures from this snapshot, so they may need updating after a refresh. The
 eval seasons are built from it too, so run the evals again.
 
-Results and xG come from
-football-data.co.uk, and minutes played and positions from the Fantasy Premier League API. Check their terms
-before reusing the data.
+Results and xG come from football-data.co.uk, and minutes played and positions from the Fantasy
+Premier League API.
