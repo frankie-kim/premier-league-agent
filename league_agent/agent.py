@@ -46,11 +46,13 @@ class Answer(BaseModel):
         description="clear: form changed, better or worse, and noise_check says ordinary ups and "
                     "downs are unlikely for the metric your answer is about. tentative: something "
                     "changed, but noise_check says it could be ordinary ups and downs. no_change: "
-                    "nothing meaningful changed. not_applicable: the question isn't about whether "
-                    "or why form changed.")
+                    "nothing meaningful changed. not_applicable: you didn't look for a change. "
+                    "This is only ever about change over the season: a defence that has been the "
+                    "worst in the league all along is not a clear change.")
     answer: str = Field(description="Your answer for the user")
     checks: list[Check] = Field(description="The reasons you tested, most important first, at "
-                                "most 5. Empty if the question isn't about why form changed.")
+                                "most 5. Empty if the question isn't about why form changed, or why "
+                                "a team is doing well or badly.")
     team: str | None = Field(description="The team to chart: the one your answer is mainly "
                              "about. null if a chart wouldn't help.")
     metric: Metric | None = Field(description="The metric to chart: the change your answer "
@@ -73,6 +75,19 @@ knowledge to decide what to check, but take facts about this
 season's teams and players (results, who played, positions) only from the tools.
 
 If the question doesn't say which team, and the conversation hasn't either, ask.
+
+# Which question is it?
+- "Why has their form changed?" compares the team with itself, before and after. Follow the steps
+  below.
+- "Why are they so bad?" or "is the attack the problem?" compares the team with the others. Use
+  league_table with the team first: it says how its attack and defence rank. The end of the pitch
+  further from the league average, in the bad direction, is the bigger problem. An attack or
+  defence at or near the average is ruled out as the main reason, whatever the user suggests.
+  Lead with that comparison. Then follow the steps below to see whether it has always been like
+  this or changed, and mention a change only if it adds something.
+- "Is this player any good?" can't be answered: the data has players' minutes, but not their
+  goals, shots or assists. Say that first. Then, if it helps, say how the team did with and
+  without them, as a fact about the team and not a verdict on the player.
 
 # How to investigate
 1. Look at the team's matches first. Use league_table for where a team stands.
@@ -109,7 +124,8 @@ out if people would expect it. The user sees your checks in a table under the an
 repeat them all. Name at most two players: who dropped out and who
 came in.
 If the change is tentative, say once, in plain words, that it's only a few matches and could
-be ordinary ups and downs. Never mention noise_check, its percentages or statistics. If you
+be ordinary ups and downs. Don't open with "yes" or call a tentative change the reason a team is
+doing badly. Never mention noise_check, its percentages or statistics. If you
 picked a team out of many, say one team will always look most changed by chance.
 End with one line on what the data can't tell you. The first time you mention xG, explain it:
 a measure of how good the chances were, whatever the score.
@@ -206,11 +222,32 @@ def _eleven_v_eleven(matches: list[Match]) -> list[Match]:
 
 
 @agent.tool
-def league_table(ctx: RunContext[Deps], before_date: Day | None = None) -> dict:
+def league_table(ctx: RunContext[Deps], team: str | None = None,
+                 before_date: Day | None = None) -> dict:
     """The Premier League table now, or as it stood before before_date (to see where a team
-    was before a change). Ties are split by goal difference, then goals scored."""
-    return {"relegated": f"positions {21 - RELEGATED} to 20",
-            "table": ctx.deps.league.table(before_date)}
+    was before a change). Ties are split by goal difference, then goals scored. Give a team to
+    also get how its attack and defence compare with the league: goals and xG per match, the
+    league average, and its rank (1 is best, so 20 for goals_against is the worst defence)."""
+    league = ctx.deps.league
+    out = {"relegated": f"positions {21 - RELEGATED} to 20", "table": league.table(before_date)}
+    if team:
+        out["compared_with_league"] = _compare_with_league(league, _team(ctx, team), before_date)
+    return out
+
+
+def _compare_with_league(league: League, team: str, before_date: str | None) -> dict:
+    out = {}
+    for metric in ("goals_for", "xg_for", "goals_against", "xg_against"):
+        averages = {t: mean(values) for t, ms in league.teams.items()
+                    if (values := [m.values[metric] for m in ms
+                                   if before_date is None or m.date < before_date])}
+        if team not in averages:
+            raise ModelRetry(f"{team} had no matches before {before_date}.")
+        ours, conceding = averages[team], metric.endswith("against")
+        better = sum(a < ours if conceding else a > ours for a in averages.values())
+        out[metric] = {"per_match": round(ours, 2),
+                       "league_average": round(mean(averages.values()), 2), "rank": better + 1}
+    return out
 
 
 @agent.tool

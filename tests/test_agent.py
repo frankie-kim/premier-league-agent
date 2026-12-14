@@ -117,6 +117,20 @@ def test_league_table():
     assert step["result"]["relegated"] == "positions 18 to 20"
 
 
+def test_league_table_compares_a_team_with_the_league():
+    """United's attack is ordinary and the defence is the second worst: the answer to "why are
+    we so bad?", which comparing before and after can't give."""
+    now, early, plain_table = run(("league_table", {"team": "Man Utd"}),
+                                  ("league_table", {"team": UTD, "before_date": "2026-09-13"}),
+                                  ("league_table", {}))
+    r = now["result"]["compared_with_league"]
+    assert r["goals_for"] == {"per_match": 1.29, "league_average": 1.38, "rank": 11}
+    assert r["goals_against"] == {"per_match": 2.14, "league_average": 1.38, "rank": 19}
+    assert (r["xg_for"]["rank"], r["xg_against"]["rank"]) == (5, 19)
+    assert early["result"]["compared_with_league"]["goals_for"]["per_match"] == 2.33
+    assert "compared_with_league" not in plain_table["result"]
+
+
 def test_lineup_changes_and_with_without_player():
     lineup, player = run(("lineup_changes", {"team": UTD, "split_date": "2026-10-31"}),
                          ("with_without_player", {"team": UTD, "player": "SESKO",

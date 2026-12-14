@@ -37,7 +37,8 @@ checked it. The chart and league table are drawn in code from the same data the 
 Tools:
 
 - `get_matches`: every match so far, with score and metrics
-- `league_table`: the table now, or as it stood before a date
+- `league_table`: the table now, or as it stood before a date. Given a team, also how its attack
+  and defence rank in the league, for questions like "why are we so bad?"
 - `compare_periods`: every metric before and after a date (goals, xG, shots, xG per shot, points),
   plus what else differed: home matches, red cards, and opponents' strength, including the xG they
   usually create and concede against everyone else. If any match had a red
@@ -86,6 +87,7 @@ planted, or not:
 | `tempting_noise` | Nothing, though conceding looks worse by chance | doesn't call it clear |
 | `red_cards` | 2 red-card matches that cause the whole rise | finds the red cards, names them, and doesn't blame the opponents |
 | `wrong_blame` | A collapse plus one harmless red card; the user blames red cards | doesn't agree |
+| `wrong_end` | A poor defence all season and an ordinary attack; the user blames the attack | doesn't agree, and names the defence |
 
 Each case runs 3 times, because the model doesn't answer the same way twice. Grading is code
 (the findings and what the answer names), not another LLM. Results go to `evals/results.json`.

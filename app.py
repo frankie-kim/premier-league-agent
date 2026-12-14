@@ -47,7 +47,7 @@ def load_league() -> League:
 
 def show(step: dict) -> None:
     """One tool call, in plain words."""
-    args = ", ".join(str(v) for v in step["args"].values())
+    args = ", ".join(str(v) for v in step["args"].values() if v is not None)
     line = STEPS.get(step["tool"], step["tool"]) + (f" ({args})" if args else "")
     st.markdown(f"{'✅' if step['ok'] else '🚫'} {line}")
     if not step["ok"]:
@@ -119,7 +119,7 @@ def table_excerpt(league: League, team: str):
 def split_date(item: dict, team: str, league: League) -> str | None:
     """The date the agent compared before and after, or the one noise_check found."""
     steps = [s for s in item["steps"]
-             if s["ok"] and league.find_team(s["args"].get("team", "")) == team]
+             if s["ok"] and league.find_team(s["args"].get("team") or "") == team]
     compared = [s["result"]["split_date"] for s in steps if s["tool"] == "compare_periods"]
     noise = [s["result"][item["metric"]]["split_date"] for s in steps
              if s["tool"] == "noise_check" and item["metric"] in s["result"]]

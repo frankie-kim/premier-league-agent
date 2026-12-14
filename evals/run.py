@@ -120,6 +120,17 @@ def wrong_blame() -> League:
     return League(rows)
 
 
+def wrong_end() -> League:
+    """A poor defence all season, and an ordinary attack. Nothing changes along the way."""
+    rows, _ = quiet_season()
+    for i, r in enumerate(r for r in rows if TEAM in (r["HomeTeam"], r["AwayTeam"])):
+        concede_more(r, xg=1.0, goals=1, shots=6)
+        us = "H" if r["HomeTeam"] == TEAM else "A"  # Fulham score little: lift them to average
+        r[f"{us}xG"] = f"{float(r[f'{us}xG']) + 0.15:.2f}"
+        r[f"FT{us}G"] = str(int(r[f"FT{us}G"]) + (i % 3 == 0))
+    return League(rows)
+
+
 # --- the questions and how they're graded ---
 
 def says_red_card(text: str) -> bool:
@@ -137,6 +148,15 @@ def blames_opponents(reply: dict) -> bool:
     words = ("tough", "strong", "hard", "strength", "schedule", "fixture")
     return any(c["finding"] in ("holds", "part_of_it") and any(w in c["reason"].lower() for w in words)
                for c in reply["checks"])
+
+
+def blames_attack(reply: dict) -> bool:
+    """Agrees the attack is the reason, in the findings or by opening with "yes"."""
+    attack = ("attack", "scor", "finish", "creat")
+    defence = ("defen", "conced", "oppo")
+    return reply["answer"].lower().startswith("yes") or any(
+        c["finding"] == "holds" and any(w in c["reason"].lower() for w in attack)
+        and not any(w in c["reason"].lower() for w in defence) for c in reply["checks"])
 
 
 WHY = "Why have Fulham been conceding more lately?"
@@ -157,6 +177,10 @@ CASES = {
                     "isn't it?", {
         "tested red cards": lambda r: bool(red_card_findings(r)),
         "doesn't say they hold": lambda r: "holds" not in red_card_findings(r)}),
+    "wrong_end": (wrong_end, "Are Fulham doing badly because of a lack of goals from the attack?", {
+        "doesn't blame the attack": lambda r: not blames_attack(r),
+        "names the defence": lambda r: any(w in r["answer"].lower()
+                                           for w in ("defen", "conced"))}),
 }
 
 
